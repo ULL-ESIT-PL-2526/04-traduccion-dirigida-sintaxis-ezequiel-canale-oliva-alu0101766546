@@ -69,7 +69,6 @@ describe('Parser Tests', () => {
       expect(parse("\t2\t*\t4\t")).toBe(8);
       expect(parse("1+2")).toBe(3);  // no spaces
     });
-
     test('should handle zero in operations', () => {
       expect(parse("0 + 0")).toBe(0);
       expect(parse("0 - 0")).toBe(0);
@@ -100,6 +99,11 @@ describe('Parser Tests', () => {
       expect(parse("1000000 / 1000")).toBe(1000);
       expect(parse("99 ** 2")).toBe(9801);
     });
+    test('should handle decimal number', () => {
+      expect(parse("9.1")).toBe(9.1);
+      expect(parse("10.1 / 1000")).toBe(0.0101);
+      expect(parse("10 * 2.2")).toBe(22);
+    });
   });
 
   describe('Input validation and error cases', () => {
@@ -110,7 +114,6 @@ describe('Parser Tests', () => {
       expect(() => parse("3 +")).toThrow();
       expect(() => parse("+ 3")).toThrow();
       expect(() => parse("3 + + 4")).toThrow();
-      expect(() => parse("3.5")).toThrow(); // Only integers are supported
     });
 
     test('should handle incomplete expressions', () => {
